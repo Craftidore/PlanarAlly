@@ -49,7 +49,7 @@ let containerX = 0;
 let containerY = 0;
 let containerWidth = 0;
 
-function close(): void {
+function close(e): void {
     emit("close");
 }
 
@@ -184,7 +184,7 @@ function toggleWindow(): void {
             v-show="visible"
             class="mask"
             :class="{ 'modal-mask': mask, 'dialog-mask': !mask }"
-            @click="close"
+            @mousedown="close"
             @dragover.prevent="dragOver"
         >
             <WindowPortal :visible="windowed" :modal-index="props.modalIndex">
@@ -193,7 +193,8 @@ function toggleWindow(): void {
                     class="modal-container"
                     :class="extraClass"
                     :style="{ backgroundColor: colour }"
-                    @click.stop="emit('focus')"
+                    @click.stop="emit('focus');"
+                    @mousedown.stop="javascript:void(0);"
                 >
                     <slot
                         name="header"
